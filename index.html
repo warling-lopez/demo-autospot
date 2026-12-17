@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>autoSpot · Inventario (ejemplo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--card:#16161a;--ink:#f3f3f5;--mute:#a3a3ab;--line:#2a2a31;--grad:linear-gradient(90deg,#f9a825,#e1306c,#833ab4);--acc:#e1306c}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.demo{background:var(--grad);color:#fff;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{font-weight:800;font-style:italic;font-size:28px;letter-spacing:-.5px}
+.logo small{display:block;font-style:normal;font-weight:500;font-size:12px;color:var(--mute);letter-spacing:.5px}
+.nav{display:flex;gap:18px;font-size:14px;color:var(--mute)}
+.hero{padding:40px 0 26px}
+.hero h1{font-size:clamp(32px,5.5vw,54px);font-weight:800;max-width:20ch}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);max-width:60ch;margin:14px 0 0}
+.sucs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:24px}
+.suc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.suc b{display:block;font-size:17px}
+.suc span{color:var(--mute);font-size:14px}
+.suc .new{display:inline-block;background:var(--grad);color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;margin-left:6px}
+.filters{position:sticky;top:0;z-index:5;background:rgba(11,11,13,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px 0}
+.filters .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+select{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#101013;color:#fff;padding:0 10px}
+select:focus-visible,button:focus-visible{outline:3px solid #f48fb1;outline-offset:2px}
+.res{padding:24px 0 50px}
+.count{color:var(--mute);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:16/10;display:grid;place-items:center;position:relative}
+.pic svg{width:78%;height:auto}
+.pic .brand{position:absolute;left:12px;top:10px;font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;background:rgba(0,0,0,.45);padding:3px 10px;border-radius:999px}
+.pic .loc{position:absolute;right:12px;top:10px;font-size:12px;background:rgba(0,0,0,.45);padding:3px 10px;border-radius:999px}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{font-size:21px}
+.specs{display:flex;gap:6px;flex-wrap:wrap}
+.specs span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--mute)}
+.wa{margin-top:auto;min-height:46px;border:0;border-radius:10px;background:#1fa855;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.empty{padding:30px;border:2px dashed var(--line);border-radius:14px;color:var(--mute)}
+dialog{border:0;border-radius:16px;max-width:440px;width:calc(100% - 32px);padding:0;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.dl{padding:20px}
+.dl h3{font-size:20px}
+.bubble{background:#dcf8c6;color:#111;border-radius:12px;padding:12px 14px;margin:12px 0;white-space:pre-line}
+.note{font-size:14px;color:var(--mute)}
+.dl button{min-height:44px;border-radius:10px;border:0;background:var(--acc);color:#fff;font:600 15px Inter,sans-serif;padding:0 18px;cursor:pointer;margin-top:8px}
+footer{font-size:13px;color:var(--mute);text-align:center;padding:10px 20px 34px;border-top:1px solid var(--line)}
+@media(max-width:640px){.nav{display:none}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<div class="demo">Ejemplo preparado por Grolow para autoSpot. No es la página oficial; el inventario es de muestra.</div>
+<header><div class="wrap"><div class="logo">autoSpot<small>THE NEW WAY OF LUXURY</small></div><nav class="nav"><span>Inventario</span><span>Sucursales</span><span>Contacto</span></nav></div></header>
+<section class="hero"><div class="wrap">
+ <h1>Todo el inventario de <span>las dos sucursales</span>, en un solo lugar</h1>
+ <p>Busca por marca, sucursal o tipo de vehículo. Cuando te guste uno, lo consultas por WhatsApp con el vehículo ya identificado, sin salir de la página de autoSpot.</p>
+ <div class="sucs">
+  <div class="suc"><b>autoSpot Paraíso</b><span>Dr. Jacinto Mañón No. 22, Paraíso, Santo Domingo</span><br><span>Mercedes-Benz · Isuzu · Jetour · Honda</span></div>
+  <div class="suc"><b>autoSpot Monumental <i class="new">Nueva</i></b><span>Av. Monumental, Santo Domingo</span><br><span>Toyota · Lexus</span></div>
+ </div>
+</div></section>
+<div class="filters"><div class="wrap">
+ <div><label for="fSuc">Sucursal</label><select id="fSuc"><option value="">Las dos</option><option>Paraíso</option><option>Monumental</option></select></div>
+ <div><label for="fMarca">Marca</label><select id="fMarca"><option value="">Todas</option></select></div>
+ <div><label for="fTipo">Tipo</label><select id="fTipo"><option value="">Todos</option><option>SUV</option><option>Sedán</option><option>Camioneta</option></select></div>
+ <div><label for="fCond">Condición</label><select id="fCond"><option value="">Todas</option><option>Nuevo</option><option>Usado certificado</option></select></div>
+</div></div>
+<main class="res"><div class="wrap">
+ <h2 style="font-size:28px">Inventario disponible</h2>
+ <p class="count" id="count"></p>
+ <div class="grid" id="grid"></div>
+</div></main>
+<dialog id="dlg"><div class="dl">
+ <h3 id="dT"></h3>
+ <p class="note">El cliente toca el botón y le llega esto al WhatsApp de la sucursal correcta:</p>
+ <div class="bubble" id="dB"></div>
+ <p class="note">En la versión real, este botón abre el WhatsApp de autoSpot con el mensaje ya escrito y lo manda al equipo de esa sucursal. El cliente solo toca enviar.</p>
+ <button id="dC">Entendido</button>
+</div></dialog>
+<footer>Ejemplo hecho por Grolow Studio · grolow.com</footer>
+<script>
+const COL={'Mercedes-Benz':'#2b2f36','Toyota':'#3a1418','Lexus':'#1d2230','Isuzu':'#14263a','Jetour':'#1a2e2a','Honda':'#2e2a1a'};
+const V=[
+{m:'Toyota',mo:'Land Cruiser Prado',a:2026,t:'SUV',s:'Monumental',c:'Nuevo',f:['4x4','Diésel','7 pasajeros']},
+{m:'Toyota',mo:'Hilux',a:2026,t:'Camioneta',s:'Monumental',c:'Nuevo',f:['4x4','Diésel','Doble cabina']},
+{m:'Toyota',mo:'RAV4 Híbrida',a:2026,t:'SUV',s:'Monumental',c:'Nuevo',f:['Híbrida','AWD']},
+{m:'Toyota',mo:'Corolla',a:2026,t:'Sedán',s:'Monumental',c:'Nuevo',f:['Gasolina','Automático']},
+{m:'Lexus',mo:'RX 350h',a:2026,t:'SUV',s:'Monumental',c:'Nuevo',f:['Híbrida','AWD','Piel']},
+{m:'Lexus',mo:'NX 350',a:2025,t:'SUV',s:'Monumental',c:'Usado certificado',f:['Turbo','AWD']},
+{m:'Mercedes-Benz',mo:'GLE 450',a:2026,t:'SUV',s:'Paraíso',c:'Nuevo',f:['4MATIC','7 pasajeros']},
+{m:'Mercedes-Benz',mo:'C 300',a:2025,t:'Sedán',s:'Paraíso',c:'Usado certificado',f:['Turbo','AMG Line']},
+{m:'Isuzu',mo:'D-Max',a:2026,t:'Camioneta',s:'Paraíso',c:'Nuevo',f:['4x4','Diésel','Doble cabina']},
+{m:'Jetour',mo:'Dashing',a:2026,t:'SUV',s:'Paraíso',c:'Nuevo',f:['Turbo','Pantalla 15"']},
+{m:'Jetour',mo:'X70 Plus',a:2026,t:'SUV',s:'Paraíso',c:'Nuevo',f:['7 pasajeros','Turbo']},
+{m:'Honda',mo:'CR-V',a:2026,t:'SUV',s:'Paraíso',c:'Nuevo',f:['Turbo','AWD']},
+{m:'Honda',mo:'Civic',a:2025,t:'Sedán',s:'Paraíso',c:'Usado certificado',f:['Turbo','Automático']}
+];
+const SUV='<svg viewBox="0 0 200 90" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linejoin="round"><path d="M14 64V48l14-4 22-20h86l26 20 22 4v16"/><path d="M58 28v16m44-20v20"/><circle cx="52" cy="66" r="12"/><circle cx="150" cy="66" r="12"/><path d="M64 66h74M10 66h30m122 0h28"/></svg>';
+const SED='<svg viewBox="0 0 200 90" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linejoin="round"><path d="M12 64V52l22-6 26-18h64l30 18 30 6v12"/><path d="M84 28v18"/><circle cx="52" cy="66" r="12"/><circle cx="152" cy="66" r="12"/><path d="M64 66h76M8 66h32m124 0h28"/></svg>';
+const PU='<svg viewBox="0 0 200 90" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linejoin="round"><path d="M10 64V46l16-4 18-18h56v22h90v18"/><path d="M70 24v22"/><circle cx="48" cy="66" r="12"/><circle cx="154" cy="66" r="12"/><path d="M60 66h82M6 66h30m130 0h24"/></svg>';
+const ico=t=>t==='Sedán'?SED:t==='Camioneta'?PU:SUV;
+const $=id=>document.getElementById(id);
+[...new Set(V.map(v=>v.m))].forEach(m=>$('fMarca').insertAdjacentHTML('beforeend',`<option>${m}</option>`));
+function render(){
+ const s=$('fSuc').value,m=$('fMarca').value,t=$('fTipo').value,c=$('fCond').value;
+ const r=V.filter(v=>(!s||v.s===s)&&(!m||v.m===m)&&(!t||v.t===t)&&(!c||v.c===c));
+ $('count').textContent=r.length+(r.length===1?' vehículo':' vehículos')+(s?' en '+s:' en las dos sucursales');
+ $('grid').innerHTML=r.length?r.map(v=>`<article class="card"><div class="pic" style="background:radial-gradient(circle at 30% 20%,${COL[v.m]},#0e0e11)"><span class="brand">${v.m}</span><span class="loc">📍 ${v.s}</span>${ico(v.t)}</div><div class="body"><h3>${v.m} ${v.mo}</h3><div class="specs"><span>${v.a}</span><span>${v.t}</span><span>${v.c}</span>${v.f.map(x=>`<span>${x}</span>`).join('')}</div><button class="wa" data-i="${V.indexOf(v)}">Consultar por WhatsApp</button></div></article>`).join(''):'<div class="empty">No hay vehículos con esa combinación ahora mismo. Escríbenos y te avisamos cuando llegue.</div>';
+}
+['fSuc','fMarca','fTipo','fCond'].forEach(id=>$(id).addEventListener('change',render));
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.wa');if(!b)return;const v=V[b.dataset.i];
+ $('dT').textContent=v.m+' '+v.mo+' '+v.a;
+ $('dB').textContent=`Hola, autoSpot ${v.s}. Me interesa el ${v.m} ${v.mo} ${v.a} (${v.c.toLowerCase()}) que vi en su página. ¿Me pueden dar más información?`;
+ $('dlg').showModal();});
+$('dC').addEventListener('click',()=>$('dlg').close());
+render();
+</script>
+</body>
+</html>
